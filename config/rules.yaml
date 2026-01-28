@@ -1,0 +1,159 @@
+dimensions:
+  structure_integrity:
+    weight: 0.20
+    description: "评估skill文件结构的完整性"
+    rules:
+      - id: SKILL_MD_EXISTS
+        name: "SKILL.md 文件存在"
+        severity: "critical"
+        type: "rule_based"
+        score_impact: 100
+        config:
+          check_file: "SKILL.md"
+
+      - id: YAML_VALID
+        name: "YAML frontmatter 格式正确"
+        severity: "critical"
+        type: "rule_based"
+        score_impact: 100
+        config:
+          required_fields: ["name", "description"]
+
+      - id: DIRECTORY_STRUCTURE
+        name: "目录结构符合规范"
+        severity: "high"
+        type: "rule_based"
+        score_impact: 80
+        config:
+          optional_dirs: ["scripts", "references", "assets"]
+
+  metadata_quality:
+    weight: 0.15
+    description: "评估元数据的质量"
+    rules:
+      - id: DESCRIPTION_CLARITY
+        name: "描述清晰度"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "metadata_clarity"
+
+      - id: TRIGGER_CONDITIONS
+        name: "触发条件明确"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "trigger_conditions"
+
+      - id: DESCRIPTION_ACCURACY
+        name: "描述准确性"
+        severity: "medium"
+        type: "llm_assisted"
+        score_impact: 80
+        prompt_template: "description_accuracy"
+
+  content_quality:
+    weight: 0.25
+    description: "评估内容质量"
+    rules:
+      - id: CONCISENESS
+        name: "简洁性"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "conciseness"
+
+      - id: PROGRESSIVE_DISCLOSURE
+        name: "渐进式披露设计"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "progressive_disclosure"
+
+      - id: IMPERATIVE_STYLE
+        name: "操作性语言"
+        severity: "medium"
+        type: "llm_assisted"
+        score_impact: 80
+        prompt_template: "imperative_style"
+
+      - id: CONTENT_LENGTH
+        name: "内容长度控制"
+        severity: "medium"
+        type: "rule_based"
+        score_impact: 70
+        config:
+          max_lines: 500
+
+  resources_organization:
+    weight: 0.15
+    description: "评估资源组织"
+    rules:
+      - id: RESOURCES_NECESSITY
+        name: "资源必要性"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "resources_necessity"
+
+      - id: DUPLICATE_CONTENT
+        name: "内容重复检查"
+        severity: "medium"
+        type: "rule_based"
+        score_impact: 70
+        config:
+          check_references: true
+
+      - id: RESOURCE_REFERENCING
+        name: "资源引用正确性"
+        severity: "medium"
+        type: "rule_based"
+        score_impact: 80
+        config:
+          check_links: true
+
+  utility:
+    weight: 0.15
+    description: "评估实用性"
+    rules:
+      - id: UTILITY_SCORE
+        name: "实用性评分"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "utility"
+
+      - id: REAL_WORLD_USAGE
+        name: "实际使用价值"
+        severity: "medium"
+        type: "rule_based"
+        score_impact: 80
+        config:
+          check_examples: true
+
+  maintainability:
+    weight: 0.10
+    description: "评估可维护性"
+    rules:
+      - id: CODE_QUALITY
+        name: "代码质量"
+        severity: "high"
+        type: "llm_assisted"
+        score_impact: 100
+        prompt_template: "code_quality"
+
+      - id: DEPENDENCY_CLARITY
+        name: "依赖清晰度"
+        severity: "medium"
+        type: "rule_based"
+        score_impact: 70
+        config:
+          check_requirements: true
+
+      - id: ERROR_HANDLING
+        name: "错误处理"
+        severity: "medium"
+        type: "rule_based"
+        score_impact: 80
+        config:
+          check_try_except: true

@@ -1,0 +1,29 @@
+name: "Strict Mode"
+description: "严格评估模式，适用于生产环境skills"
+
+# Dimension weights
+dimensions:
+  structure_integrity:
+    weight: 0.25
+    threshold: 90
+  metadata_quality:
+    weight: 0.20
+    threshold: 85
+  content_quality:
+    weight: 0.30
+    threshold: 90
+  resources_organization:
+    weight: 0.10
+    threshold: 80
+  utility:
+    weight: 0.10
+    threshold: 80
+  maintainability:
+    weight: 0.05
+    threshold: 85
+
+# Quality gate settings
+quality_gate:
+  pass_score: 85
+  critical_issues: 0
+  high_issues: 2

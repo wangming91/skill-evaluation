@@ -1,0 +1,350 @@
+{
+  "skill_path": "tests/test_skills/good_example.skill",
+  "skill_name": "docx-processing",
+  "total_score": 81.0,
+  "grade": "A-",
+  "dimension_scores": {
+    "structure_integrity": {
+      "score": 100,
+      "weight": 0.2,
+      "weighted_score": 20.0,
+      "results": [
+        {
+          "rule_id": "SKILL_MD_EXISTS",
+          "rule_name": "SKILL.md \u6587\u4ef6\u5b58\u5728",
+          "passed": true,
+          "score": 100,
+          "severity": "critical",
+          "issues": [],
+          "suggestions": [],
+          "evidence": {
+            "file_exists": true
+          },
+          "execution_time": 9.059906005859375e-06,
+          "rule_type": "rule_based"
+        },
+        {
+          "rule_id": "YAML_VALID",
+          "rule_name": "YAML frontmatter \u683c\u5f0f\u6b63\u786e",
+          "passed": true,
+          "score": 100,
+          "severity": "critical",
+          "issues": [],
+          "suggestions": [],
+          "evidence": {
+            "frontmatter_valid": true
+          },
+          "execution_time": 0.00018405914306640625,
+          "rule_type": "rule_based"
+        },
+        {
+          "rule_id": "DIRECTORY_STRUCTURE",
+          "rule_name": "\u76ee\u5f55\u7ed3\u6784\u7b26\u5408\u89c4\u8303",
+          "passed": true,
+          "score": 100,
+          "severity": "high",
+          "issues": [
+            "scripts/ directory is empty"
+          ],
+          "suggestions": [
+            "Add scripts if needed or remove empty directory"
+          ],
+          "evidence": {
+            "has_scripts": true,
+            "has_references": true,
+            "has_assets": false
+          },
+          "execution_time": 3.504753112792969e-05,
+          "rule_type": "rule_based"
+        }
+      ]
+    },
+    "metadata_quality": {
+      "score": 0,
+      "weight": 0.15,
+      "weighted_score": 0.0,
+      "results": []
+    },
+    "content_quality": {
+      "score": 100,
+      "weight": 0.25,
+      "weighted_score": 25.0,
+      "results": [
+        {
+          "rule_id": "CONTENT_LENGTH",
+          "rule_name": "\u5185\u5bb9\u957f\u5ea6\u63a7\u5236",
+          "passed": true,
+          "score": 100,
+          "severity": "medium",
+          "issues": [],
+          "suggestions": [],
+          "evidence": {
+            "line_count": 63,
+            "max_lines": 500,
+            "excess_lines": 0
+          },
+          "execution_time": 1.9073486328125e-06,
+          "rule_type": "rule_based"
+        }
+      ]
+    },
+    "resources_organization": {
+      "score": 100,
+      "weight": 0.15,
+      "weighted_score": 15.0,
+      "results": [
+        {
+          "rule_id": "DUPLICATE_CONTENT",
+          "rule_name": "\u5185\u5bb9\u91cd\u590d\u68c0\u67e5",
+          "passed": true,
+          "score": 100,
+          "severity": "medium",
+          "issues": [],
+          "suggestions": [],
+          "evidence": {
+            "has_references": true,
+            "checked_duplicates": true
+          },
+          "execution_time": 0.00019407272338867188,
+          "rule_type": "rule_based"
+        },
+        {
+          "rule_id": "RESOURCE_REFERENCING",
+          "rule_name": "\u8d44\u6e90\u5f15\u7528\u6b63\u786e\u6027",
+          "passed": true,
+          "score": 100,
+          "severity": "medium",
+          "issues": [],
+          "suggestions": [],
+          "evidence": {
+            "total_resources": 3,
+            "unreferenced_count": 0
+          },
+          "execution_time": 3.409385681152344e-05,
+          "rule_type": "rule_based"
+        }
+      ]
+    },
+    "utility": {
+      "score": 100,
+      "weight": 0.15,
+      "weighted_score": 15.0,
+      "results": [
+        {
+          "rule_id": "REAL_WORLD_USAGE",
+          "rule_name": "\u5b9e\u9645\u4f7f\u7528\u4ef7\u503c",
+          "passed": true,
+          "score": 100,
+          "severity": "medium",
+          "issues": [],
+          "suggestions": [],
+          "evidence": {
+            "has_examples_dir": false,
+            "has_examples_in_md": true
+          },
+          "execution_time": 4.00543212890625e-05,
+          "rule_type": "rule_based"
+        }
+      ]
+    },
+    "maintainability": {
+      "score": 60,
+      "weight": 0.1,
+      "weighted_score": 6.0,
+      "results": [
+        {
+          "rule_id": "DEPENDENCY_CLARITY",
+          "rule_name": "\u4f9d\u8d56\u6e05\u6670\u5ea6",
+          "passed": false,
+          "score": 60,
+          "severity": "medium",
+          "issues": [
+            "Dependencies not documented"
+          ],
+          "suggestions": [
+            "Document dependencies, requirements, or installation instructions"
+          ],
+          "evidence": {
+            "has_dependency_section": false,
+            "has_requirement_section": false,
+            "has_install_section": false
+          },
+          "execution_time": 3.314018249511719e-05,
+          "rule_type": "rule_based"
+        },
+        {
+          "rule_id": "ERROR_HANDLING",
+          "rule_name": "\u9519\u8bef\u5904\u7406",
+          "passed": false,
+          "score": 60,
+          "severity": "medium",
+          "issues": [
+            "Error handling not documented"
+          ],
+          "suggestions": [
+            "Add error handling or troubleshooting documentation"
+          ],
+          "evidence": {
+            "has_error_handling": false,
+            "has_troubleshooting": false,
+            "has_fail_handling": false
+          },
+          "execution_time": 2.9087066650390625e-05,
+          "rule_type": "rule_based"
+        }
+      ]
+    }
+  },
+  "all_results": [
+    {
+      "rule_id": "SKILL_MD_EXISTS",
+      "rule_name": "SKILL.md \u6587\u4ef6\u5b58\u5728",
+      "passed": true,
+      "score": 100,
+      "severity": "critical",
+      "issues": [],
+      "suggestions": [],
+      "evidence": {
+        "file_exists": true
+      },
+      "execution_time": 9.059906005859375e-06,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "YAML_VALID",
+      "rule_name": "YAML frontmatter \u683c\u5f0f\u6b63\u786e",
+      "passed": true,
+      "score": 100,
+      "severity": "critical",
+      "issues": [],
+      "suggestions": [],
+      "evidence": {
+        "frontmatter_valid": true
+      },
+      "execution_time": 0.00018405914306640625,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "DIRECTORY_STRUCTURE",
+      "rule_name": "\u76ee\u5f55\u7ed3\u6784\u7b26\u5408\u89c4\u8303",
+      "passed": true,
+      "score": 100,
+      "severity": "high",
+      "issues": [
+        "scripts/ directory is empty"
+      ],
+      "suggestions": [
+        "Add scripts if needed or remove empty directory"
+      ],
+      "evidence": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_assets": false
+      },
+      "execution_time": 3.504753112792969e-05,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "CONTENT_LENGTH",
+      "rule_name": "\u5185\u5bb9\u957f\u5ea6\u63a7\u5236",
+      "passed": true,
+      "score": 100,
+      "severity": "medium",
+      "issues": [],
+      "suggestions": [],
+      "evidence": {
+        "line_count": 63,
+        "max_lines": 500,
+        "excess_lines": 0
+      },
+      "execution_time": 1.9073486328125e-06,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "DUPLICATE_CONTENT",
+      "rule_name": "\u5185\u5bb9\u91cd\u590d\u68c0\u67e5",
+      "passed": true,
+      "score": 100,
+      "severity": "medium",
+      "issues": [],
+      "suggestions": [],
+      "evidence": {
+        "has_references": true,
+        "checked_duplicates": true
+      },
+      "execution_time": 0.00019407272338867188,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "RESOURCE_REFERENCING",
+      "rule_name": "\u8d44\u6e90\u5f15\u7528\u6b63\u786e\u6027",
+      "passed": true,
+      "score": 100,
+      "severity": "medium",
+      "issues": [],
+      "suggestions": [],
+      "evidence": {
+        "total_resources": 3,
+        "unreferenced_count": 0
+      },
+      "execution_time": 3.409385681152344e-05,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "REAL_WORLD_USAGE",
+      "rule_name": "\u5b9e\u9645\u4f7f\u7528\u4ef7\u503c",
+      "passed": true,
+      "score": 100,
+      "severity": "medium",
+      "issues": [],
+      "suggestions": [],
+      "evidence": {
+        "has_examples_dir": false,
+        "has_examples_in_md": true
+      },
+      "execution_time": 4.00543212890625e-05,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "DEPENDENCY_CLARITY",
+      "rule_name": "\u4f9d\u8d56\u6e05\u6670\u5ea6",
+      "passed": false,
+      "score": 60,
+      "severity": "medium",
+      "issues": [
+        "Dependencies not documented"
+      ],
+      "suggestions": [
+        "Document dependencies, requirements, or installation instructions"
+      ],
+      "evidence": {
+        "has_dependency_section": false,
+        "has_requirement_section": false,
+        "has_install_section": false
+      },
+      "execution_time": 3.314018249511719e-05,
+      "rule_type": "rule_based"
+    },
+    {
+      "rule_id": "ERROR_HANDLING",
+      "rule_name": "\u9519\u8bef\u5904\u7406",
+      "passed": false,
+      "score": 60,
+      "severity": "medium",
+      "issues": [
+        "Error handling not documented"
+      ],
+      "suggestions": [
+        "Add error handling or troubleshooting documentation"
+      ],
+      "evidence": {
+        "has_error_handling": false,
+        "has_troubleshooting": false,
+        "has_fail_handling": false
+      },
+      "execution_time": 2.9087066650390625e-05,
+      "rule_type": "rule_based"
+    }
+  ],
+  "timestamp": 1769529076
+}

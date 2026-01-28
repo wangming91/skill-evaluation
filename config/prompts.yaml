@@ -1,0 +1,135 @@
+templates:
+  metadata_clarity: |
+    你是一个Skill质量评估专家。请评估以下Skill的description清晰度。
+
+    Skill元数据：
+    {metadata}
+
+    评估标准：
+    1. 是否清楚说明skill的功能和用途
+    2. 术语是否准确
+    3. 是否避免模糊的表达
+
+    请给出评分（0-100）和具体理由。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  trigger_conditions: |
+    你是一个Skill质量评估专家。请评估以下Skill是否包含明确的触发条件。
+
+    Skill元数据：
+    {metadata}
+
+    评估标准：
+    1. 是否明确说明"何时使用此skill"
+    2. 触发条件是否具体、可识别
+    3. 是否包含使用场景的示例
+
+    请给出评分（0-100）和具体理由。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  description_accuracy: |
+    你是一个Skill质量评估专家。请评估以下Skill的description准确性。
+
+    Skill元数据和内容：
+    {metadata}
+    {content_preview}
+
+    评估标准：
+    1. description是否准确反映skill的实际功能
+    2. 是否有夸大或误导性的描述
+    3. 描述范围是否与skill内容匹配
+
+    请给出评分（0-100）和具体理由。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  conciseness: |
+    你是一个Skill质量评估专家。请评估以下Skill内容的简洁性。
+
+    Skill内容：
+    {content}
+
+    评估标准：
+    1. 是否遵循"Concise is Key"原则
+    2. 是否避免冗余解释
+    3. 是否只包含必要信息
+    4. 信息密度是否合理
+
+    请给出评分（0-100）和具体改进建议。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  progressive_disclosure: |
+    你是一个Skill质量评估专家。请评估以下Skill是否使用了渐进式披露设计。
+
+    Skill内容和结构：
+    {content}
+    {structure}
+
+    评估标准：
+    1. 是否合理使用3级加载系统（metadata → body → resources）
+    2. SKILL.md是否保持在500行以内
+    3. 详细信息是否移至references/目录
+    4. 是否在SKILL.md中正确引用references文件
+
+    请给出评分（0-100）和具体改进建议。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  imperative_style: |
+    你是一个Skill质量评估专家。请评估以下Skill是否使用imperative（命令式）语言风格。
+
+    Skill内容：
+    {content}
+
+    评估标准：
+    1. 指令是否使用imperative形式（如"执行X"而非"你应该执行X"）
+    2. 动作动词是否清晰明确
+    3. 是否避免模棱两可的表述
+
+    请给出评分（0-100）和具体改进建议。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  resources_necessity: |
+    你是一个Skill质量评估专家。请评估以下Skill的资源组织合理性。
+
+    Skill资源：
+    {resources_list}
+    {references_usage}
+
+    评估标准：
+    1. 资源是否真正需要
+    2. 是否被SKILL.md正确引用
+    3. 是否有冗余或重复的资源
+    4. 资源分类是否合理（scripts/references/assets）
+
+    请给出评分（0-100）和具体改进建议。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  utility: |
+    你是一个Skill质量评估专家。请评估以下Skill的实用性。
+
+    Skill完整内容：
+    {full_content}
+
+    评估标准：
+    1. 是否解决实际、重复出现的问题
+    2. 提供的流程指导是否有效、可执行
+    3. 是否真正减少了代码重写或重复工作
+    4. 使用此skill是否能显著提升Claude的能力
+
+    请给出评分（0-100）和具体理由。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}
+
+  code_quality: |
+    你是一个代码质量评估专家。请评估以下skill中scripts的代码质量。
+
+    Scripts代码：
+    {scripts_code}
+
+    评估标准：
+    1. 代码是否遵循PEP 8规范
+    2. 是否有适当的错误处理
+    3. 函数是否有清晰的文档字符串
+    4. 代码结构是否清晰、可维护
+    5. 是否有必要的类型提示
+
+    请给出评分（0-100）和具体改进建议。
+    输出JSON格式：{{"score": number, "reasons": [string], "suggestions": [string]}}

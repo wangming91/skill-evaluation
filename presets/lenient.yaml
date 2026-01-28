@@ -1,0 +1,29 @@
+name: "Lenient Mode"
+description: "宽松评估模式，适用于开发阶段skills"
+
+# Dimension weights
+dimensions:
+  structure_integrity:
+    weight: 0.15
+    threshold: 60
+  metadata_quality:
+    weight: 0.15
+    threshold: 60
+  content_quality:
+    weight: 0.20
+    threshold: 60
+  resources_organization:
+    weight: 0.20
+    threshold: 50
+  utility:
+    weight: 0.20
+    threshold: 50
+  maintainability:
+    weight: 0.10
+    threshold: 60
+
+# Quality gate settings
+quality_gate:
+  pass_score: 50
+  critical_issues: 0
+  high_issues: 10

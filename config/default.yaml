@@ -1,0 +1,54 @@
+# Skill Evaluator Default Configuration
+
+# LLM Configuration
+llm:
+  enabled: true
+  api_key: null  # Set via environment variable ANTHROPIC_API_KEY
+  model: "claude-3-5-sonnet-20241022"
+  temperature: 0.3
+  max_tokens: 1024
+  timeout: 30
+
+# Cache Configuration
+cache:
+  enabled: true
+  llm_cache_dir: "cache/llm_cache"
+  evaluation_cache_dir: "cache/evaluation_cache"
+  ttl: 86400  # 24 hours in seconds
+
+# Evaluation Configuration
+evaluation:
+  default_preset: "standard"
+  parallel: false
+  max_workers: 4
+
+# Output Configuration
+output:
+  default_format: "markdown"
+  show_progress: true
+  verbose: false
+
+# History Configuration
+history:
+  enabled: true
+  storage_dir: "history"
+  max_entries: 1000
+
+# Quality Gate (default, can be overridden by presets)
+quality_gate:
+  pass_score: 70
+  critical_issues: 0
+  high_issues: 5
+
+# Auto-fix Configuration
+auto_fix:
+  enabled: true
+  dry_run: false
+  interactive: false
+
+# Web Dashboard Configuration
+dashboard:
+  enabled: true
+  host: "localhost"
+  port: 8501
+  auto_open: false

@@ -1,0 +1,29 @@
+name: "Standard Mode"
+description: "标准评估模式，平衡准确性和可接受度"
+
+# Dimension weights
+dimensions:
+  structure_integrity:
+    weight: 0.20
+    threshold: 80
+  metadata_quality:
+    weight: 0.15
+    threshold: 75
+  content_quality:
+    weight: 0.25
+    threshold: 75
+  resources_organization:
+    weight: 0.15
+    threshold: 70
+  utility:
+    weight: 0.15
+    threshold: 70
+  maintainability:
+    weight: 0.10
+    threshold: 70
+
+# Quality gate settings
+quality_gate:
+  pass_score: 70
+  critical_issues: 0
+  high_issues: 5
